@@ -398,51 +398,110 @@
 
     /* METHOD */
 
-    .method {
-      background: var(--deep);
-    }
+.method {
+    background: var(--deep);
+}
 
-    .method-list {
-      margin-top: 36px;
-      display: grid;
-      gap: 14px;
-    }
+.method-grid {
+    margin-top: 36px;
+    display: grid;
+    gap: 14px;
+}
 
-    .method-item {
-      padding: 20px 22px;
-      border-left: 3px solid var(--blue);
-      background: rgba(255,255,255,.025);
-      color: #bcc8d0;
-    }
+.method-item {
+    padding: 20px 22px;
+    border-left: 3px solid var(--blue);
+    background: rgba(255,255,255,.025);
+    color: #bcc8d0;
+    line-height: 1.65;
+}
 
-    .method-item strong {
-      color: var(--white);
-    }
+.method-item strong {
+    color: var(--white);
+}
 
-    /* DOCUMENTS */
 
-    .documents {
-      background: #060c12;
-    }
+/* DOCUMENTS */
 
-    .document-box {
-      margin-top: 42px;
-      padding: 42px;
-      border: 1px solid rgba(216,154,74,.28);
-      background: rgba(216,154,74,.035);
-    }
+.documents {
+    background: #060c12;
+}
 
-    .document-box h3 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 2rem;
-      font-weight: 400;
-      margin-bottom: 16px;
-    }
+.document-box {
+    margin-top: 42px;
+    padding: 42px;
+    border: 1px solid rgba(216,154,74,.30);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(216,154,74,.035),
+            rgba(71,169,255,.025)
+        );
+}
 
-    .document-box p {
-      color: #b7c3cc;
-    }
+.document-box h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.08;
+    font-weight: 400;
+    margin-bottom: 24px;
+}
 
+.document-box p {
+    color: #b7c3cc;
+    max-width: 760px;
+}
+
+
+/* EVIDENCE ARCHIVE */
+
+.archive {
+    background: #05080d;
+}
+
+.archive-box {
+    margin-top: 42px;
+    padding: 42px;
+    border: 1px solid rgba(71,169,255,.24);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(71,169,255,.055),
+            rgba(216,154,74,.025)
+        );
+}
+
+.archive-box p {
+    color: #bcc8d0;
+    max-width: 760px;
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+.archive-box strong {
+    color: var(--white);
+}
+
+.archive-button {
+    display: inline-block;
+    padding: 15px 22px;
+    border: 1px solid var(--blue);
+    background: var(--blue);
+    color: #03101a;
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    font-size: .72rem;
+    font-weight: 700;
+    cursor: default;
+}
+
+.archive-status {
+    margin-top: 20px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    letter-spacing: .22em;
+    font-size: .68rem;
+}
     /* CTA */
 
     .cta {
@@ -486,33 +545,34 @@
         display: none;
       }
 
-      .hero {
+          .hero {
         min-height: 100svh;
-        align-items: flex-end;
+        align-items: center;
         background:
-          linear-gradient(
-            to bottom,
-            rgba(2,5,9,.28) 0%,
-            rgba(2,5,9,.48) 35%,
-            rgba(2,5,9,.94) 78%,
-            rgba(2,5,9,.99) 100%
-          ),
-          url("dna-background.jpg") 58% center / cover no-repeat;
-      }
+            linear-gradient(
+                to bottom,
+                rgba(2,5,9,.38) 0%,
+                rgba(2,5,9,.58) 45%,
+                rgba(2,5,9,.92) 82%,
+                rgba(2,5,9,.98) 100%
+            ),
+            url("dna-background.jpg") center center / cover no-repeat;
+    }
 
-      .hero-inner {
+    .hero-inner {
         width: 90%;
-        padding: 110px 0 70px;
-      }
+        padding: 105px 0 70px;
+    }
 
-      .hero h1 {
-        font-size: clamp(3rem, 16vw, 5.4rem);
-      }
+    .hero h1 {
+        font-size: clamp(3rem, 13vw, 4.7rem);
+        line-height: .92;
+    }
 
-      .hero-sub {
-        font-size: 1.12rem;
-      }
-
+    .hero-sub {
+        font-size: 1.08rem;
+        line-height: 1.55;
+    }
       section {
         padding: 78px 0;
       }
@@ -657,7 +717,7 @@
       <div class="section-label">Compare the record</div>
 
       <h2 class="section-title">
-        Narrative versus evidence.
+        Narrative versus record.
       </h2>
 
       <p class="lead">
@@ -674,9 +734,12 @@
             What investigators, prosecutors, witnesses, media reports or
             later accounts said about a particular piece of evidence.
           </p>
-          <p>
-            Every claim should ultimately be tied to a transcript, report,
-            recording or other identifiable source.
+            <p>
+  Every claim should ultimately be tied to an official evidentiary
+  source whenever one is available: a transcript, laboratory report,
+  court filing, photograph, recording, forensic record or other
+  material contained within or directly connected to the official
+  case record.
           </p>
         </div>
 
@@ -759,49 +822,133 @@
   <section class="method" id="method">
     <div class="container">
 
-      <div class="section-label">Method</div>
+        <div class="section-label">Method</div>
 
-      <h2 class="section-title">
-        Facts first.
-      </h2>
+        <h2 class="section-title">Facts first.</h2>
 
-      <p class="lead">
-        Truth Exposed should remain useful even to someone who begins with
-        a completely different opinion of the case.
-      </p>
+        <p class="lead">
+            Truth Exposed should remain useful even to someone who begins
+            with a completely different opinion of the case.
+        </p>
 
-      <div class="method-list">
+        <div class="method-grid">
 
-        <div class="method-item">
-          <strong>Documented fact:</strong>
-          information directly supported by an identifiable source.
+            <div class="method-item">
+                <strong>Documented fact:</strong>
+                information directly supported by an identifiable
+                official evidentiary source.
+            </div>
+
+            <div class="method-item">
+                <strong>Testimony:</strong>
+                what a witness or expert stated under oath or in a
+                recorded proceeding.
+            </div>
+
+            <div class="method-item">
+                <strong>Interpretation:</strong>
+                conclusions drawn from technical evidence or surrounding facts.
+            </div>
+
+            <div class="method-item">
+                <strong>Disputed claim:</strong>
+                a point on which sources, experts or parties materially disagree.
+            </div>
+
+            <div class="method-item">
+                <strong>Open question:</strong>
+                an issue the available record does not presently resolve.
+            </div>
+
+            <div class="method-item">
+                <strong>Public statement:</strong>
+                a statement published through media, social media, an interview,
+                documentary or other public forum. Its publication establishes
+                that the statement was made, not that the underlying claim is true.
+            </div>
+
         </div>
-
-        <div class="method-item">
-          <strong>Testimony:</strong>
-          what a witness or expert stated under oath or in a recorded
-          proceeding.
-        </div>
-
-        <div class="method-item">
-          <strong>Interpretation:</strong>
-          conclusions drawn from technical evidence or surrounding facts.
-        </div>
-
-        <div class="method-item">
-          <strong>Disputed claim:</strong>
-          a point on which sources, experts or parties materially disagree.
-        </div>
-
-        <div class="method-item">
-          <strong>Open question:</strong>
-          an issue the available record does not presently resolve.
-        </div>
-
-      </div>
 
     </div>
-  </section>
+</section>
+
+<section class="documents" id="documents">
+    <div class="container">
+
+        <div class="section-label">Source Library</div>
+
+        <h2 class="section-title">
+            Don't take our word for it.
+        </h2>
+
+        <p class="lead">
+            The long-term goal is to make the relevant underlying record
+            accessible wherever publication is legally and responsibly
+            appropriate, so visitors can examine the same material being
+            discussed throughout this site.
+        </p>
+
+        <p>
+            Materials will be identified according to their source and
+            evidentiary status. The inclusion of a document, public statement,
+            media account or other material does not establish that every
+            assertion contained within it is factually accurate.
+        </p>
+
+        <div class="document-box">
+
+            <h3>Document Library Coming Next</h3>
+
+            <p>
+                Laboratory reports, testimony, forensic records, photographs,
+                timelines and other official evidentiary source material will
+                be organized here with clear descriptions and context.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+
+<section class="archive" id="archive">
+    <div class="container">
+
+        <div class="section-label">Evidence Archive</div>
+
+        <h2 class="section-title">
+            Examine the record yourself.
+        </h2>
+
+        <p class="lead">
+            Individual source documents will remain available throughout
+            the evidence review. A consolidated evidence archive is also
+            being developed for readers who want to examine the available
+            record as a whole.
+        </p>
+
+        <div class="archive-box">
+
+            <p>
+                <strong>You do not have to trust our interpretation.</strong>
+                Read the source material. Compare the testimony. Examine the
+                forensic record. Reach your own conclusion.
+            </p>
+
+            <a class="button archive-button"
+               href="#"
+               aria-disabled="true">
+                DOWNLOAD THE EVIDENCE ARCHIVE
+            </a>
+
+            <div class="archive-status">
+                ARCHIVE IN DEVELOPMENT
+            </div>
+
+        </div>
+
+    </div>
+</section>
 
   <section class="documents" id="documents">
     <div class="container">
